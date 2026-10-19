@@ -405,6 +405,8 @@ dotnet test --filter Category=Integration    # only the integration tests (Postg
 
 Integration tests use [Testcontainers](https://dotnet.testcontainers.org/). They need a running Docker engine and no other setup: no `docker compose up`, no connection string. Each test class gets its own `postgres:17` container, and the real EF Core migrations are applied to it (`IntegrationTestBase` + `PostgreSqlFixture`). If Docker isn't available, the integration tests are **skipped** locally. With the `CI` environment variable set (GitHub Actions sets it), they **fail**, so a broken pipeline can't pass silently.
 
+The build itself is a check too: warnings are errors (`latest-recommended` analyzers), and every public member under `src/` must have an XML doc comment (CS1591), since those comments also feed the OpenAPI document.
+
 Coverage highlights:
 - Domain invariants: MaLo check digit, MeLo format, meter exchange rules, 15-minute alignment
 - Persistence model: column types (`numeric(18,5)`, `timestamptz`), unique keys, migrations in sync with the model — checked without a database
