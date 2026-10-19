@@ -38,6 +38,7 @@ public sealed record MeasurementPoint(
     MeasurementStatus? Status = null,
     Substitution? Substitution = null)
 {
+    /// <summary>A 15-minute point with status and, if this service substituted it, its derivation.</summary>
     public static MeasurementPoint From(MeasurementValue value)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -54,6 +55,7 @@ public sealed record MeasurementPoint(
                 : null);
     }
 
+    /// <summary>A summed point; sums have no single status.</summary>
     public static MeasurementPoint From(EnergyTotal total)
     {
         ArgumentNullException.ThrowIfNull(total);

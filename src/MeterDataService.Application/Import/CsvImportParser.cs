@@ -24,8 +24,13 @@ namespace MeterDataService.Application.Import;
 /// </remarks>
 public static class CsvImportParser
 {
+    /// <summary>Header of the interval start column.</summary>
     public const string TimestampColumn = "timestamp";
+
+    /// <summary>Header of the energy column, in kWh.</summary>
     public const string ValueColumn = "value";
+
+    /// <summary>Header of the <see cref="MeasurementStatus"/> column.</summary>
     public const string StatusColumn = "status";
 
     private static readonly string[] OffsetFormats =
@@ -37,6 +42,7 @@ public static class CsvImportParser
     // numeric(18,5) leaves 13 integer digits.
     private const decimal MaxAbsoluteValue = 9_999_999_999_999.99999m;
 
+    /// <summary>Reads all rows; a bad header or bad rows end up in <see cref="CsvParseResult.Errors"/>.</summary>
     public static CsvParseResult Parse(TextReader reader)
     {
         ArgumentNullException.ThrowIfNull(reader);

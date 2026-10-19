@@ -33,13 +33,16 @@ public sealed class SeriesAnnotation
         Score = score;
     }
 
+    /// <summary>Database-generated key.</summary>
     public long Id { get; private set; }
 
+    /// <summary>Technical key of the annotated series.</summary>
     public Guid MeasurementSeriesId { get; private set; }
 
     /// <summary>UTC start of the interval the finding refers to.</summary>
     public DateTimeOffset IntervalStart { get; private set; }
 
+    /// <summary>Kind of anomaly: a single-interval spike or a lasting change point.</summary>
     public AnomalyType Type { get; private set; }
 
     /// <summary>Detector confidence from 0 to 1: one minus the p-value of the interval under the recent history.</summary>

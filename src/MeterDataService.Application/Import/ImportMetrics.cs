@@ -12,9 +12,16 @@ namespace MeterDataService.Application.Import;
 /// </remarks>
 public sealed class ImportMetrics
 {
+    /// <summary>Name of the <see cref="Meter"/>, for subscribing exporters.</summary>
     public const string MeterName = "MeterDataService.Import";
+
+    /// <summary>Counter of readings per import, tagged with <see cref="OutcomeTag"/>.</summary>
     public const string ValuesImported = "meterdata.import.values";
+
+    /// <summary>Histogram of seconds per import job, tagged with <see cref="ResultTag"/>.</summary>
     public const string JobDuration = "meterdata.import.duration";
+
+    /// <summary>Gauge of jobs waiting in the <see cref="ImportChannel"/>.</summary>
     public const string QueueDepth = "meterdata.import.queue.depth";
 
     /// <summary>Tag on <see cref="ValuesImported"/>: <c>accepted</c> or <c>rejected</c> by the plausibility checks.</summary>
@@ -26,6 +33,7 @@ public sealed class ImportMetrics
     private readonly Counter<long> _values;
     private readonly Histogram<double> _duration;
 
+    /// <summary>Creates the instruments; the queue depth gauge reads <paramref name="channel"/> on each export.</summary>
     public ImportMetrics(IMeterFactory meterFactory, ImportChannel channel)
     {
         ArgumentNullException.ThrowIfNull(meterFactory);
@@ -42,6 +50,7 @@ public sealed class ImportMetrics
             QueueDepth, () => channel.Count, unit: "{job}", description: "Import jobs waiting in the queue.");
     }
 
+    /// <summary>Adds a job's accepted and rejected readings to <see cref="ValuesImported"/>.</summary>
     public void RecordValues(ImportSummary summary)
     {
         ArgumentNullException.ThrowIfNull(summary);
@@ -49,6 +58,7 @@ public sealed class ImportMetrics
         _values.Add(summary.Rejected, new KeyValuePair<string, object?>(OutcomeTag, "rejected"));
     }
 
+    /// <summary>Records a job's processing time under <paramref name="result"/> (see <see cref="ResultTag"/>).</summary>
     public void RecordJob(TimeSpan duration, string result) =>
         _duration.Record(duration.TotalSeconds, new KeyValuePair<string, object?>(ResultTag, result));
 }

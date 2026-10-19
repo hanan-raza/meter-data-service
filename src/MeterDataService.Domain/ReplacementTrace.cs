@@ -20,6 +20,7 @@ public sealed record ReplacementTrace
         SourceDay = sourceDay;
     }
 
+    /// <summary>Algorithm that produced the substitute.</summary>
     public ReplacementMethod Method { get; }
 
     /// <summary>Status the substituted value gets: a derived value is replaced, a placeholder only estimated.</summary>
@@ -34,12 +35,15 @@ public sealed record ReplacementTrace
     /// <summary>German calendar day the value was copied from (Vergleichstag).</summary>
     public DateOnly? SourceDay { get; }
 
+    /// <summary>Interpolated between the values on both sides of a short gap; the result is <c>Replaced</c>.</summary>
     public static ReplacementTrace LinearInterpolation(decimal anchorValueBefore, decimal anchorValueAfter) =>
         new(ReplacementMethod.LinearInterpolation, MeasurementStatus.Replaced, anchorValueBefore, anchorValueAfter);
 
+    /// <summary>Copied from the same time slice of a comparable day; the result is <c>Replaced</c>.</summary>
     public static ReplacementTrace SimilarDay(DateOnly sourceDay) =>
         new(ReplacementMethod.SimilarDay, MeasurementStatus.Replaced, sourceDay: sourceDay);
 
+    /// <summary>Placeholder 0 when no comparable day exists; the result is only <c>Estimated</c>.</summary>
     public static ReplacementTrace ZeroFallback() =>
         new(ReplacementMethod.ZeroFallback, MeasurementStatus.Estimated);
 }

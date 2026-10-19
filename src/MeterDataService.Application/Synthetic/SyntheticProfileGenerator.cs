@@ -38,6 +38,7 @@ public sealed class SyntheticProfileGenerator
 
     private readonly SyntheticProfileOptions _options;
 
+    /// <summary>Creates a generator; without options, the default gap and spike probabilities apply.</summary>
     public SyntheticProfileGenerator(SyntheticProfileOptions? options = null)
     {
         _options = options ?? new SyntheticProfileOptions();

@@ -44,6 +44,7 @@ public sealed partial class AnomalyDetector(ILogger<AnomalyDetector> logger) : I
     /// false alarm per hundred clean days.</remarks>
     public const int ChangePointHistoryLength = 12;
 
+    /// <inheritdoc />
     public IReadOnlyList<SeriesAnnotation> Annotate(MeasurementSeries series, DateOnly firstDay, DateOnly lastDay)
     {
         ArgumentNullException.ThrowIfNull(series);

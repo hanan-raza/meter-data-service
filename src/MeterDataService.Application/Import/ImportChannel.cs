@@ -13,10 +13,12 @@ namespace MeterDataService.Application.Import;
 /// </remarks>
 public sealed class ImportChannel
 {
+    /// <summary>Jobs that can wait before <see cref="TryEnqueue"/> starts refusing.</summary>
     public const int DefaultCapacity = 100;
 
     private readonly Channel<ImportJob> _channel;
 
+    /// <summary>Creates a bounded queue with a single reader.</summary>
     public ImportChannel(int capacity = DefaultCapacity)
         : this(Channel.CreateBounded<ImportJob>(new BoundedChannelOptions(capacity)
         {
@@ -33,6 +35,7 @@ public sealed class ImportChannel
         _channel = channel;
     }
 
+    /// <summary>Read side, for the background service only.</summary>
     public ChannelReader<ImportJob> Reader => _channel.Reader;
 
     /// <summary>Jobs waiting to be picked up; 0 if the underlying channel can't count.</summary>

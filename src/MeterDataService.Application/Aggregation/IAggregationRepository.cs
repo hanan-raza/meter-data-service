@@ -10,9 +10,12 @@ namespace MeterDataService.Application.Aggregation;
 /// </remarks>
 public interface IAggregationRepository
 {
+    /// <summary>Totals per hour, in UTC order; the fall-back day has two distinct 02:00 buckets.</summary>
     Task<IReadOnlyList<EnergyTotal>> GetHourlyTotalsAsync(string maLoId, DateOnly firstDay, DateOnly lastDay, CancellationToken cancellationToken);
 
+    /// <summary>Totals per German calendar day (local midnight to local midnight, 23 to 25 hours).</summary>
     Task<IReadOnlyList<EnergyTotal>> GetDailyTotalsAsync(string maLoId, DateOnly firstDay, DateOnly lastDay, CancellationToken cancellationToken);
 
+    /// <summary>Totals per German calendar month.</summary>
     Task<IReadOnlyList<EnergyTotal>> GetMonthlyTotalsAsync(string maLoId, DateOnly firstDay, DateOnly lastDay, CancellationToken cancellationToken);
 }

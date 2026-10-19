@@ -1,9 +1,15 @@
 namespace MeterDataService.Application.Import;
 
+/// <summary>Lifecycle of an import job: Queued → Processing → Completed or Failed.</summary>
 public enum ImportJobState
 {
+    /// <summary>Accepted by the endpoint and waiting in the channel.</summary>
     Queued = 1,
+
+    /// <summary>Taken off the channel by the background service.</summary>
     Processing = 2,
+
+    /// <summary>Values are persisted; the summary has the counts, including rejected rows.</summary>
     Completed = 3,
 
     /// <summary>Processing threw; the file itself may be fine. Rejected rows don't make a job fail.</summary>

@@ -7,8 +7,13 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace MeterDataService.Application;
 
+/// <summary>Service registration for the application layer.</summary>
 public static class DependencyInjection
 {
+    /// <summary>
+    /// Registers the import pipeline (channel, background service, validation, gap filling, metrics) and the
+    /// query services. Repositories come from the infrastructure layer.
+    /// </summary>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);

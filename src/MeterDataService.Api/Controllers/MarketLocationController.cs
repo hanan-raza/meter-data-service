@@ -10,6 +10,7 @@ namespace MeterDataService.Api.Controllers;
 [Route("api/market-locations")]
 public sealed class MarketLocationController(IMarketLocationReadRepository marketLocations) : ControllerBase
 {
+    /// <summary>Largest accepted <c>limit</c>.</summary>
     public const int MaxPageSize = 500;
 
     /// <summary>Lists market locations, ordered by MaLo-ID.</summary>

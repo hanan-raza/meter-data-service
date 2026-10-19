@@ -28,9 +28,11 @@ public sealed class ImportJobTracker(TimeProvider timeProvider)
         return status;
     }
 
+    /// <summary>Records that the background service has picked the job up.</summary>
     public void MarkProcessing(Guid jobId) =>
         Update(jobId, status => status with { State = ImportJobState.Processing });
 
+    /// <summary>Records the persisted result and the finish time.</summary>
     public void MarkCompleted(Guid jobId, ImportSummary summary)
     {
         ArgumentNullException.ThrowIfNull(summary);
@@ -42,6 +44,7 @@ public sealed class ImportJobTracker(TimeProvider timeProvider)
         });
     }
 
+    /// <summary>Records a failure with a client-facing error message and the finish time.</summary>
     public void MarkFailed(Guid jobId, string error) =>
         Update(jobId, status => status with
         {
@@ -53,6 +56,7 @@ public sealed class ImportJobTracker(TimeProvider timeProvider)
     /// <summary>Removes a job that was never queued, e.g. because the channel was full.</summary>
     public void Forget(Guid jobId) => _jobs.TryRemove(jobId, out _);
 
+    /// <returns>The current status, or <c>null</c> for an unknown job (or one tracked before a restart).</returns>
     public ImportJobStatus? Find(Guid jobId) => _jobs.TryGetValue(jobId, out var status) ? status : null;
 
     private void Update(Guid jobId, Func<ImportJobStatus, ImportJobStatus> change)

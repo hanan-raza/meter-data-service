@@ -32,6 +32,10 @@ public sealed record ConsumptionReport(
     decimal MeasuredPercent,
     IReadOnlyList<EnergyTotal> Totals)
 {
+    /// <summary>
+    /// Builds the report from bucket totals; the expected interval count comes from the German calendar, so a
+    /// period with a clock change still reaches 100 % when every interval is stored.
+    /// </summary>
     public static ConsumptionReport Create(
         string marketLocationId,
         EnergyDirection direction,

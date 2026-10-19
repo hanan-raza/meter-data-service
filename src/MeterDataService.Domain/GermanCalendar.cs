@@ -6,11 +6,13 @@ namespace MeterDataService.Domain;
 /// </summary>
 public static class GermanCalendar
 {
+    /// <summary>Quarter hours in a 24-hour day; DST switch days differ, see <see cref="IntervalsIn"/>.</summary>
     public const int QuarterHoursPerNormalDay = 96;
 
     /// <summary>IANA zone ID; also understood by PostgreSQL, so SQL can bucket by German days.</summary>
     public const string TimeZoneId = "Europe/Berlin";
 
+    /// <summary>The German time zone, including its DST rules.</summary>
     public static TimeZoneInfo TimeZone { get; } = TimeZoneInfo.FindSystemTimeZoneById(TimeZoneId);
 
     /// <summary>UTC instant of local midnight at the start of the given day.</summary>

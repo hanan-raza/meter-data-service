@@ -13,6 +13,7 @@ public static class SampleMasterData
     /// <summary>Household market location (consumption) the sample CSV files are imported into.</summary>
     public const string MaLoId = "41373559241";
 
+    /// <summary>Meter location measuring <see cref="MaLoId"/>.</summary>
     public const string MeLoId = "DE0001234567890000000000000041373";
 
     /// <summary>Creates the sample market location with one meter location and its energy series, unless it exists.</summary>

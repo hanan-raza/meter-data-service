@@ -12,8 +12,10 @@ namespace MeterDataService.Application.GapFilling;
 /// <param name="AnchorAfter">Usable value of the interval starting at <paramref name="To"/>, if there is one.</param>
 public sealed record Gap(DateTimeOffset From, DateTimeOffset To, decimal? AnchorBefore, decimal? AnchorAfter)
 {
+    /// <summary>Number of 15-minute intervals in the gap.</summary>
     public int IntervalCount => (int)((To - From).Ticks / MeasurementSeries.IntervalLength.Ticks);
 
+    /// <summary>UTC start of each interval in the gap, in order.</summary>
     public IEnumerable<DateTimeOffset> IntervalStarts()
     {
         for (var start = From; start < To; start += MeasurementSeries.IntervalLength)

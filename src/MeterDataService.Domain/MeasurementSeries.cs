@@ -7,6 +7,7 @@ namespace MeterDataService.Domain;
 /// </summary>
 public sealed class MeasurementSeries
 {
+    /// <summary>Longest OBIS code the database column holds.</summary>
     public const int ObisCodeMaxLength = 32;
 
     /// <summary>Active energy drawn from the grid per interval (Wirkarbeit Bezug).</summary>
@@ -44,13 +45,16 @@ public sealed class MeasurementSeries
         ObisCode = obisCode;
     }
 
+    /// <summary>Technical key of the series.</summary>
     public Guid Id { get; private set; }
 
+    /// <summary>Technical key of the meter location the series belongs to.</summary>
     public Guid MeterLocationId { get; private set; }
 
     /// <summary>OBIS code (Object Identification System) of the measured quantity.</summary>
     public string ObisCode { get; private set; }
 
+    /// <summary>Interval values, in insertion order (not necessarily sorted by time).</summary>
     public IReadOnlyCollection<MeasurementValue> Values => _values;
 
     /// <summary>Anomaly detector findings on intervals of this series.</summary>
@@ -81,6 +85,10 @@ public sealed class MeasurementSeries
         return existing;
     }
 
+    /// <summary>
+    /// Appends a value without checking whether the interval is already stored. Use <see cref="Record"/> for
+    /// deliveries that may repeat an interval.
+    /// </summary>
     public MeasurementValue AddValue(DateTimeOffset intervalStart, decimal value, MeasurementStatus status)
     {
         var measurement = new MeasurementValue(Id, intervalStart, value, status);
@@ -123,6 +131,7 @@ public sealed class MeasurementSeries
         return _valuesByStart.GetValueOrDefault(utc);
     }
 
+    /// <summary>Attaches an anomaly detector finding to an interval; the interval value itself is unchanged.</summary>
     public SeriesAnnotation Annotate(DateTimeOffset intervalStart, AnomalyType type, decimal score)
     {
         var annotation = new SeriesAnnotation(Id, intervalStart, type, score);

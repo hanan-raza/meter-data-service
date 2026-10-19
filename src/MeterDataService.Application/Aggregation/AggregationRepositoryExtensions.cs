@@ -1,5 +1,6 @@
 namespace MeterDataService.Application.Aggregation;
 
+/// <summary>Picks the <see cref="IAggregationRepository"/> query that matches a requested granularity.</summary>
 public static class AggregationRepositoryExtensions
 {
     /// <summary>Totals in the requested bucket length; <see cref="AggregationGranularity.QuarterHour"/> is not a sum.</summary>

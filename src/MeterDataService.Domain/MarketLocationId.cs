@@ -7,8 +7,10 @@ namespace MeterDataService.Domain;
 /// </summary>
 public static class MarketLocationId
 {
+    /// <summary>Number of digits, including the check digit.</summary>
     public const int Length = 11;
 
+    /// <summary>True for 11 digits without a leading zero whose last digit is the correct check digit.</summary>
     public static bool IsValid(string? value)
     {
         if (value is null || value.Length != Length || value[0] == '0')

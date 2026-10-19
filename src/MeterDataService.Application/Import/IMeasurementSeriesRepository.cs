@@ -20,5 +20,6 @@ public interface IMeasurementSeriesRepository
     Task<MeasurementSeries?> FindEnergySeriesAsync(
         string maLoId, DateTimeOffset valuesFrom, DateTimeOffset valuesTo, CancellationToken cancellationToken);
 
+    /// <summary>Writes all changes to the loaded series in one transaction.</summary>
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

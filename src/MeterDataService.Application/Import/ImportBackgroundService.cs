@@ -28,8 +28,10 @@ public sealed partial class ImportBackgroundService(
     ImportMetrics metrics,
     ILogger<ImportBackgroundService> logger) : BackgroundService
 {
+    /// <summary>Error shown to the client for an unexpected failure; exception details stay in the log.</summary>
     public const string FailureMessage = "Import failed unexpectedly. The server log has the details for this job id.";
 
+    /// <summary>Processes queued jobs until the host stops.</summary>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         try
@@ -45,6 +47,7 @@ public sealed partial class ImportBackgroundService(
         }
     }
 
+    /// <summary>Error of a job whose market location has no master data yet.</summary>
     public static string UnknownMarketLocationMessage(string maLoId) =>
         $"Market location {maLoId} is unknown or has no energy series. Its master data must exist before values can be imported.";
 

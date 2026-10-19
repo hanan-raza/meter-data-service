@@ -27,15 +27,19 @@ public sealed class MeterLocation
         MeLoId = meLoId;
     }
 
+    /// <summary>Technical key; the business key is <see cref="MeLoId"/>.</summary>
     public Guid Id { get; private set; }
 
     /// <summary>33-character meter location ID (Messlokations-ID).</summary>
     public string MeLoId { get; private set; }
 
+    /// <summary>Technical key of the market location this meter location is assigned to.</summary>
     public Guid MarketLocationId { get; private set; }
 
+    /// <summary>All meters ever installed here, including removed ones.</summary>
     public IReadOnlyCollection<Meter> Meters => _meters;
 
+    /// <summary>Measurement series, at most one per OBIS code.</summary>
     public IReadOnlyCollection<MeasurementSeries> Series => _series;
 
     /// <summary>
@@ -60,6 +64,8 @@ public sealed class MeterLocation
         return meter;
     }
 
+    /// <summary>Adds a series for the measured quantity identified by <paramref name="obisCode"/>.</summary>
+    /// <exception cref="InvalidOperationException">A series with that OBIS code already exists.</exception>
     public MeasurementSeries AddSeries(string obisCode)
     {
         if (_series.Exists(s => s.ObisCode == obisCode))

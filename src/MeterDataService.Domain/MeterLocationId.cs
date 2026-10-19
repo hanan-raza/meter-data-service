@@ -6,8 +6,10 @@ namespace MeterDataService.Domain;
 /// </summary>
 public static class MeterLocationId
 {
+    /// <summary>Number of characters.</summary>
     public const int Length = 33;
 
+    /// <summary>True for 33 upper-case letters and digits starting with two letters. There is no check digit.</summary>
     public static bool IsValid(string? value)
     {
         if (value is null || value.Length != Length)

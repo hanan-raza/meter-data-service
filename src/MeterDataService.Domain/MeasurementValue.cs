@@ -10,6 +10,7 @@ public sealed class MeasurementValue
     /// <summary>Decimal places persisted for energy values; more would be silently rounded by the database.</summary>
     public const int Scale = 5;
 
+    /// <summary>Total digits persisted for energy values, i.e. the column type is <c>numeric(18,5)</c>.</summary>
     public const int Precision = 18;
 
     // Required by EF Core for materialization.
@@ -17,6 +18,10 @@ public sealed class MeasurementValue
     {
     }
 
+    /// <summary>Creates a value for the interval starting at <paramref name="intervalStart"/>, which is stored in UTC.</summary>
+    /// <exception cref="ArgumentException">
+    /// The start is not on a 15-minute boundary, or the value has more than <see cref="Scale"/> decimal places.
+    /// </exception>
     public MeasurementValue(Guid measurementSeriesId, DateTimeOffset intervalStart, decimal value, MeasurementStatus status)
     {
         var utc = intervalStart.ToUniversalTime();
@@ -36,8 +41,10 @@ public sealed class MeasurementValue
         Status = status;
     }
 
+    /// <summary>Database-generated key; a <c>long</c> because a series grows by 35,040 values a year.</summary>
     public long Id { get; private set; }
 
+    /// <summary>Technical key of the series the value belongs to.</summary>
     public Guid MeasurementSeriesId { get; private set; }
 
     /// <summary>Inclusive start of the interval, in UTC.</summary>
@@ -49,6 +56,7 @@ public sealed class MeasurementValue
     /// <summary>Energy in kWh. Negative raw values are accepted here and rejected by validation, so they remain traceable.</summary>
     public decimal Value { get; private set; }
 
+    /// <summary>Whether the value was metered, estimated or replaced by a substitute.</summary>
     public MeasurementStatus Status { get; private set; }
 
     /// <summary>

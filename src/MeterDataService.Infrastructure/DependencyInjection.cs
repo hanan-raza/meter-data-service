@@ -10,8 +10,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace MeterDataService.Infrastructure;
 
+/// <summary>Service registration for the infrastructure layer.</summary>
 public static class DependencyInjection
 {
+    /// <summary>Registers the PostgreSQL <see cref="MeterDataDbContext"/>, the repositories and the ML.NET anomaly detector.</summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);

@@ -19,11 +19,19 @@ namespace MeterDataService.Application.Quality;
 /// </remarks>
 public static class DataQualityScorer
 {
+    /// <summary>Points for metered completeness.</summary>
     public const decimal MeasuredPoints = 70m;
+
+    /// <summary>Points for substituting what wasn't metered.</summary>
     public const decimal GapFillingPoints = 20m;
+
+    /// <summary>Points for an inconspicuous series.</summary>
     public const decimal AnomalyPoints = 10m;
+
+    /// <summary>Anomalies per day at which <see cref="AnomalyPoints"/> drop to zero.</summary>
     public const decimal AnomaliesPerDayForNoPoints = 4m;
 
+    /// <summary>Scores the values and annotations of <paramref name="series"/> on the given German calendar days.</summary>
     public static DataQualityScore Score(MeasurementSeries series, DateOnly firstDay, DateOnly lastDay)
     {
         ArgumentNullException.ThrowIfNull(series);

@@ -17,6 +17,7 @@ public sealed partial class ImportController(
     TimeProvider timeProvider,
     ILogger<ImportController> logger) : ControllerBase
 {
+    /// <summary>Largest accepted upload, in bytes.</summary>
     // A year of 15-minute values is about 35,000 rows (~1.5 MB); 10 MB leaves room without inviting abuse.
     public const long MaxFileBytes = 10 * 1024 * 1024;
 

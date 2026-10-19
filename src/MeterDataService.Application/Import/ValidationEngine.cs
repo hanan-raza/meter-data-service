@@ -14,6 +14,7 @@ namespace MeterDataService.Application.Import;
 /// </remarks>
 public sealed class ValidationEngine
 {
+    /// <summary>Default for <see cref="SpikeFactor"/>.</summary>
     public const decimal DefaultSpikeFactor = 3m;
 
     // ±30 minutes around the value: the two intervals on either side.
@@ -33,6 +34,7 @@ public sealed class ValidationEngine
         SpikeFactor = spikeFactor;
     }
 
+    /// <summary>A value above this multiple of the median of its surrounding hour is rejected as a spike.</summary>
     public decimal SpikeFactor { get; }
 
     /// <summary>Validates over the local days spanned by the readings themselves.</summary>
