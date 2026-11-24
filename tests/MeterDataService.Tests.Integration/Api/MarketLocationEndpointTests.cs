@@ -38,6 +38,26 @@ public sealed class MarketLocationEndpointTests(PostgreSqlFixture database) : Ap
         location.ObisCodes.ShouldBe([MeasurementSeries.ConsumedActiveEnergy, MeasurementSeries.FedInActiveEnergy]);
     }
 
+    // edifact-energy-parser forwards its sample MSCONS to these two locations; if they are missing or have
+    // the wrong direction, the forwarded import is refused inside the background job and nobody notices.
+    [SkippableTheory]
+    [InlineData(SampleMasterData.MsconsConsumptionMaLoId, SampleMasterData.MsconsConsumptionMeLoId, EnergyDirection.Consumption, MeasurementSeries.ConsumedActiveEnergy)]
+    [InlineData(SampleMasterData.MsconsGenerationMaLoId, SampleMasterData.MsconsGenerationMeLoId, EnergyDirection.Generation, MeasurementSeries.FedInActiveEnergy)]
+    public async Task Mscons_demo_locations_are_seeded_with_direction_and_energy_series(
+        string maLo, string meLo, EnergyDirection direction, string obisCode)
+    {
+        using var client = Factory.CreateClient();
+
+        var details = await client.GetFromJsonAsync<MarketLocationDetails>(new Uri($"/api/market-locations/{maLo}", UriKind.Relative), Json);
+
+        details.ShouldNotBeNull();
+        details.Direction.ShouldBe(direction);
+        details.EnergyObisCode.ShouldBe(obisCode);
+        var location = details.MeterLocations.ShouldHaveSingleItem();
+        location.MeLoId.ShouldBe(meLo);
+        location.ObisCodes.ShouldBe([obisCode]);
+    }
+
     [SkippableFact]
     public async Task List_is_ordered_by_malo_id_and_pages_do_not_overlap()
     {
