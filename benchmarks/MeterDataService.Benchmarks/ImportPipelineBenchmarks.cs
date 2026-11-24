@@ -11,7 +11,7 @@ namespace MeterDataService.Benchmarks;
 
 /// <summary>
 /// Imports one week of 15-minute values (672 intervals) for one market location. The single steps are measured
-/// on their own to locate a hotspot; <see cref="Pipeline"/> is the core import as the roadmap defines it, and
+/// on their own to locate a hotspot; <see cref="Pipeline"/> is the core import (parse, validate, gap fill, save), and
 /// <see cref="EndToEnd"/> adds what the real background service does on top: ML.NET anomaly detection, the
 /// quality score, job tracking and metrics.
 /// </summary>

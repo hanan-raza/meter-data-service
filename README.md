@@ -2,13 +2,13 @@
 
 > ASP.NET Core Web API for meter data management, gap filling, and anomaly detection in the German energy market.
 
-![CI](https://github.com/hananraza432/meter-data-service/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/hanan-raza/meter-data-service/actions/workflows/ci.yml/badge.svg)
 
 ---
 
 ## Problem
 
-In the liberalized German energy market, metering point operators (Messstellenbetreiber) must collect, validate, and forward 15-minute interval meter readings (Zählerstände / Lastgangdaten) for every market location (Marktlokation). Real-world data is imperfect: sensors miss intervals during daylight saving transitions, communication failures create gaps, and faulty hardware produces spikes.
+In the liberalized German energy market, metering point operators (Messstellenbetreiber) must collect, validate, and forward 15-minute interval values (Lastgangdaten) for every interval-metered market location (Marktlokation), such as commercial customers, PV systems and smart-meter households. Real-world data is imperfect: sensors miss intervals during daylight saving transitions, communication failures create gaps, and faulty hardware produces spikes.
 
 This service models the full meter data lifecycle: ingesting raw CSV readings, validating each value against plausibility rules, applying gap-filling algorithms (Ersatzwertbildung) with full traceability, and exposing aggregated consumption via a clean REST API.
 

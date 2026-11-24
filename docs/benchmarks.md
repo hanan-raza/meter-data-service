@@ -36,7 +36,7 @@ fails instead of reporting impressive numbers.
 | 1 CSV parse | `CsvImportParser.Parse` of the 654-row file |
 | 2 Validate | `ValidationEngine.Validate` of the parsed readings |
 | 3 Record + gap fill | Fresh series with history, record the 653 accepted values, `GapFillingService.Fill` |
-| **Pipeline** | CSV parse → validate → repository load → record → gap fill → save (the import as the roadmap defines it) |
+| **Pipeline** | CSV parse → validate → repository load → record → gap fill → save (the core import without anomaly detection) |
 | End to end | The real `ImportBackgroundService` with a one-job channel: the pipeline plus ML.NET anomaly detection, the quality score, job tracking and metrics |
 
 Persistence is in memory on purpose: the benchmark measures the service's own code, not PostgreSQL round trips.
