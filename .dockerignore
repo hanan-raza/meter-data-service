@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/BenchmarkDotNet.Artifacts/
+.git/
+.github/
+.vs/
+*.user
