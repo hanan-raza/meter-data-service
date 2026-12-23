@@ -13,7 +13,7 @@ This repo is one of four that together model a supplier's back office for the Ge
 | Repo | What it does |
 |------|--------------|
 | [meter-data-service](https://github.com/hanan-raza/meter-data-service) (this repo) | Meter data management: 15-minute values, CSV import with validation, gap filling (Ersatzwertbildung), aggregation and ML.NET anomaly detection. ASP.NET Core, PostgreSQL. |
-| [edifact-energy-parser](https://github.com/hanan-raza/edifact-energy-parser) | Market communication: an F# + FParsec parser for MSCONS and UTILMD, composable validation, round-trip serialisation, a message workflow with APERAK, and MSCONS import into meter-data-service. |
+| [edifact-energy-parser](https://github.com/hanan-raza/edifact-energy-parser) | Market communication: an F# + FParsec parser for MSCONS and UTILMD, composable validation, round-trip serialisation, a message workflow, an APERAK-style response generator, and MSCONS import into meter-data-service. |
 | [energy-billing-engine](https://github.com/hanan-raza/energy-billing-engine) | Billing: contracts, tariffs, network fees, levies and VAT, pro-rata periods, "explain my bill" calculation trees, QuestPDF invoices, Storno and fixed vs dynamic tariff comparison. SQL Server and Oracle. |
 | [energy-portal](https://github.com/hanan-raza/energy-portal) | The portal: React + TypeScript frontend and an ASP.NET Core backend-for-frontend over the three services, with a SignalR live meter, an ML.NET forecast, a CO₂ estimate and a tariff advisor. |
 
@@ -350,6 +350,8 @@ dotnet run --project src/MeterDataService.Api
 ```
 
 The development connection string (`ConnectionStrings:MeterData` in `appsettings.Development.json`) matches the credentials in `docker-compose.yml`.
+
+Instead of the `dotnet-ef` step, `Database__MigrateOnStartup=true` makes the service apply pending migrations when it starts. It is off by default, so a production database is never changed by a deploy without someone deciding to; the energy-portal compose stack turns it on. The container image is built by `src/MeterDataService.Api/Dockerfile` with the repository root as context.
 
 Import a CSV file (a household day with one spike at 18:30 and a missing 03:00 value) into the sample market location, which is seeded on start-up in Development:
 
