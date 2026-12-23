@@ -10,6 +10,9 @@
     <PackageReference Include="Microsoft.ML" Version="5.0.0" />
     <PackageReference Include="Microsoft.ML.TimeSeries" Version="5.0.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <!-- Npgsql brings EF Core 10.0.4, while the API's EF Core Design package brings 10.0.12; naming the patch here
+         keeps one EF Core version in every project that sees both (MSB3277 in the integration tests). -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.12" />
   </ItemGroup>
 
   <PropertyGroup>
